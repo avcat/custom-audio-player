@@ -1,0 +1,48 @@
+{
+  "name": "custom-audio-player",
+  "version": "1.0.0",
+  "description": "A dependency-free <custom-audio-player> web component: play/pause, seek, volume, transcript panel and download links, themeable with CSS variables and ::part().",
+  "keywords": [
+    "audio",
+    "audio-player",
+    "player",
+    "podcast",
+    "web-component",
+    "custom-element",
+    "shadow-dom",
+    "vanilla-js"
+  ],
+  "homepage": "https://avcat.github.io/custom-audio-player/",
+  "bugs": {
+    "url": "https://github.com/avcat/custom-audio-player/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/avcat/custom-audio-player.git"
+  },
+  "license": "MIT",
+  "author": "Arkadii Vodolazskyi (https://github.com/avcat)",
+  "type": "module",
+  "main": "./dist/custom-audio-player.esm.js",
+  "module": "./dist/custom-audio-player.esm.js",
+  "exports": {
+    ".": "./dist/custom-audio-player.esm.js",
+    "./min": "./dist/custom-audio-player.esm.min.js",
+    "./iife": "./dist/custom-audio-player.min.js",
+    "./src": "./src/CustomAudioPlayer.js",
+    "./package.json": "./package.json"
+  },
+  "unpkg": "./dist/custom-audio-player.min.js",
+  "jsdelivr": "./dist/custom-audio-player.min.js",
+  "files": [
+    "dist",
+    "src"
+  ],
+  "sideEffects": true,
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}
