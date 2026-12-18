@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Custom Audio Player: a dependency-free audio player web component</title>
+  <meta name="description" content="Demo and docs for <custom-audio-player>: a dependency-free audio player web component with a transcript panel, download links, CSS variables and ::part() styling.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2216%22 fill=%22%233A5BD9%22/%3E%3Cpath d=%22M12 9.5v13l11-6.5z%22 fill=%22white%22/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="demo.css">
+
+  <!-- The demo loads the built file, the same one the CDNs serve. -->
+  <script src="../dist/custom-audio-player.min.js" defer></script>
+  <script src="demo.js" type="module"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <p class="eyebrow">Web component · no dependencies · ~7 KB gzipped</p>
+      <h1>Custom Audio Player</h1>
+      <p class="lead">
+        <code>&lt;custom-audio-player&gt;</code> is one custom element with play/pause, seek, volume, a
+        transcript panel and download links. Drop in a <code>&lt;script&gt;</code>, write HTML, style it with CSS variables
+        and <code>::part()</code>.
+      </p>
+      <nav class="header-links" aria-label="Project links">
+        <a href="https://github.com/avcat/custom-audio-player">GitHub</a>
+        <a href="https://github.com/avcat/custom-audio-player#readme">README</a>
+        <a href="#install">Install</a>
+        <a href="#examples">Examples</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- ================================================================ -->
+    <section id="install" class="block">
+      <h2>Install</h2>
+      <p>
+        Pick one. Every method gives you the same element; nothing else needs to be set up.
+        Pin a version in production.
+      </p>
+
+      <div class="tabs" data-tabs>
+        <div class="tab-list" role="tablist" aria-label="Installation methods">
+          <button type="button" role="tab" id="tab-cdn-gh" aria-controls="panel-cdn-gh" aria-selected="true">CDN (GitHub)</button>
+          <button type="button" role="tab" id="tab-pages" aria-controls="panel-pages" aria-selected="false" tabindex="-1">GitHub Pages</button>
+          <button type="button" role="tab" id="tab-esm" aria-controls="panel-esm" aria-selected="false" tabindex="-1">ES module</button>
+          <button type="button" role="tab" id="tab-npm" aria-controls="panel-npm" aria-selected="false" tabindex="-1">npm</button>
+          <button type="button" role="tab" id="tab-cdn-npm" aria-controls="panel-cdn-npm" aria-selected="false" tabindex="-1">CDN (npm)</button>
+          <button type="button" role="tab" id="tab-download" aria-controls="panel-download" aria-selected="false" tabindex="-1">Download</button>
+        </div>
+
+        <div class="tab-panel" role="tabpanel" id="panel-cdn-gh" aria-labelledby="tab-cdn-gh">
+          <p>jsDelivr serves files straight from the GitHub repo; no npm needed. One classic script registers the element and exposes <code>window.CustomAudioPlayer</code>.</p>
+          <pre class="code" data-copy><code>&lt;script src="https://cdn.jsdelivr.net/gh/avcat/custom-audio-player@1.0.0/dist/custom-audio-player.min.js" defer&gt;&lt;/script&gt;</code></pre>
+          <p>Use <code>@1</code> instead of <code>@1.0.0</code> to get the latest <code>1.x</code>. Avoid <code>@main</code> in production: it is cached for days and can change under you.</p>
+          <p>Optional <a href="https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity">SRI</a> for a pinned version:</p>
+          <pre class="code" data-copy><code>&lt;script src="https://cdn.jsdelivr.net/gh/avcat/custom-audio-player@1.0.0/dist/custom-audio-player.min.js"
+        integrity="sha384-uScfpkMojaSpyW58KbpUXzhYgPEG2idMawBWN3cxNvIsKTp4Gab07W7KPfvSgIGh"
+        crossorigin="anonymous" defer&gt;&lt;/script&gt;</code></pre>
+        </div>
+
+        <div class="tab-panel" role="tabpanel" id="panel-pages" aria-labelledby="tab-pages" hidden>
+          <p>The project's GitHub Pages site hosts <code>dist/</code> too. It always serves the latest <code>main</code>, so it cannot be pinned; prefer jsDelivr for production.</p>
+          <pre class="code" data-copy><code>&lt;script src="https://avcat.github.io/custom-audio-player/dist/custom-audio-player.min.js" defer&gt;&lt;/script&gt;</code></pre>
+          <p class="note"><code>raw.githubusercontent.com</code> does <strong>not</strong> work: it serves files as <code>text/plain</code>, which browsers refuse to run.</p>
+        </div>
+
+        <div class="tab-panel" role="tabpanel" id="panel-esm" aria-labelledby="tab-esm" hidden>
+          <p>No bundler: import the ES module build. Importing registers the element; the default export is the class.</p>
+          <pre class="code" data-copy><code>&lt;script type="module"&gt;
+  import CustomAudioPlayer from 'https://cdn.jsdelivr.net/gh/avcat/custom-audio-player@1.0.0/dist/custom-audio-player.esm.min.js';
+&lt;/script&gt;</code></pre>
+          <p>With an import map, so your code can use the bare name:</p>
+          <pre class="code" data-copy><code>&lt;script type="importmap"&gt;
+{
+  "imports": {
+    "custom-audio-player": "https://cdn.jsdelivr.net/gh/avcat/custom-audio-player@1.0.0/dist/custom-audio-player.esm.min.js"
+  }
+}
+&lt;/script&gt;
+&lt;script type="module"&gt;
+  import CustomAudioPlayer from 'custom-audio-player';
+&lt;/script&gt;</code></pre>
+        </div>
+
+        <div class="tab-panel" role="tabpanel" id="panel-npm" aria-labelledby="tab-npm" hidden>
+          <p>With a bundler (Vite, webpack, esbuild, Rollup…). <em>Once the package is published to npm.</em></p>
+          <pre class="code" data-copy><code>npm install custom-audio-player</code></pre>
+          <pre class="code" data-copy><code>// Registers &lt;custom-audio-player&gt; as a side effect.
+import 'custom-audio-player';
+
+// Or keep a reference to the class (for instanceof checks, typing…).
+import CustomAudioPlayer from 'custom-audio-player';</code></pre>
+          <p>Until then, install straight from GitHub: <code>npm install github:avcat/custom-audio-player#v1.0.0</code>.</p>
+        </div>
+
+        <div class="tab-panel" role="tabpanel" id="panel-cdn-npm" aria-labelledby="tab-cdn-npm" hidden>
+          <p>npm-based CDNs. <em>These work once the package is published to npm.</em></p>
+          <pre class="code" data-copy><code>&lt;!-- jsDelivr (npm) --&gt;
+&lt;script src="https://cdn.jsdelivr.net/npm/custom-audio-player@1/dist/custom-audio-player.min.js" defer&gt;&lt;/script&gt;
+
+&lt;!-- unpkg --&gt;
+&lt;script src="https://unpkg.com/custom-audio-player@1/dist/custom-audio-player.min.js" defer&gt;&lt;/script&gt;
+
+&lt;!-- esm.sh (ES module) --&gt;
+&lt;script type="module"&gt;
+  import CustomAudioPlayer from 'https://esm.sh/custom-audio-player@1';
+&lt;/script&gt;</code></pre>
+        </div>
+
+        <div class="tab-panel" role="tabpanel" id="panel-download" aria-labelledby="tab-download" hidden>
+          <p>Copy one file from <a href="https://github.com/avcat/custom-audio-player/tree/main/dist"><code>dist/</code></a> into your project and serve it yourself:</p>
+          <pre class="code" data-copy><code>&lt;script src="/js/custom-audio-player.min.js" defer&gt;&lt;/script&gt;</code></pre>
+          <p>Or pin the repo as a git submodule and import the readable source (no build step):</p>
+          <pre class="code" data-copy><code>git submodule add https://github.com/avcat/custom-audio-player.git vendor/custom-audio-player
+git -C vendor/custom-audio-player checkout v1.0.0</code></pre>
+          <pre class="code" data-copy><code>import './vendor/custom-audio-player/src/CustomAudioPlayer.js';</code></pre>
+        </div>
+      </div>
+
+      <h3>Files in <code>dist/</code></h3>
+      <table class="files">
+        <thead><tr><th>File</th><th>Format</th><th>Use with</th></tr></thead>
+        <tbody>
+          <tr><td><code>custom-audio-player.min.js</code></td><td>IIFE, minified</td><td>A classic <code>&lt;script&gt;</code>. Sets <code>window.CustomAudioPlayer</code>.</td></tr>
+          <tr><td><code>custom-audio-player.esm.min.js</code></td><td>ES module, minified</td><td><code>&lt;script type="module"&gt;</code>, import maps.</td></tr>
+          <tr><td><code>custom-audio-player.esm.js</code></td><td>ES module, readable</td><td>Bundlers (the package's <code>main</code>/<code>exports</code>), debugging.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ================================================================ -->
+    <section id="examples" class="block">
+      <h2>Examples</h2>
+      <p>
+        Every example below is rendered from the code shown under it: the page reads the same source, so the code and the
+        player cannot drift apart. Media paths are relative to this page; use your own URLs.
+      </p>
+
+      <aside class="event-log-panel" aria-labelledby="event-log-title">
+        <div class="event-log-head">
+          <h3 id="event-log-title">Event log</h3>
+          <button type="button" class="button button-small" data-clear-log>Clear</button>
+        </div>
+        <ol id="event-log" class="event-log" aria-live="polite"></ol>
+        <p class="hint">Events from every player on this page. The code is in the <a href="#events">Events</a> example.</p>
+      </aside>
+
+      <!-- ------------------------------------------------------------ -->
+      <article class="example" id="basic">
+        <h3><a href="#basic">Basic</a></h3>
+        <p>One or more <code>&lt;source&gt;</code> elements, like a native <code>&lt;audio&gt;</code>. Nothing is downloaded until play, so the total time reads <code>--</code> until then.</p>
+        <script type="text/html" data-example>
+<custom-audio-player id="player-basic">
+  <source src="media/sample.mp3" type="audio/mpeg">
+  <source src="media/sample.ogg" type="audio/ogg">
+  Your browser does not support the audio element.
+</custom-audio-player>
+        </script>
+      </article>
+
+      <!-- ------------------------------------------------------------ -->
+      <article class="example" id="duration">
+        <h3><a href="#duration">Known duration</a></h3>
+        <p>Pass <code>duration</code> (seconds) to show the total time before anything is loaded.</p>
+        <script type="text/html" data-example>
+<custom-audio-player id="player-duration" duration="40">
+  <source src="media/sample.mp3" type="audio/mpeg">
+</custom-audio-player>
+        </script>
+      </article>
+
+      <!-- ------------------------------------------------------------ -->
+      <article class="example" id="full">
+        <h3><a href="#full">Download, transcript and PDF</a></h3>
+        <p>
+          <code>download</code> adds a download button for the first source. A <code>&lt;transcript&gt;</code> child adds the
+          “See Transcript” toggle and panel; <code>pdf</code> adds a “Download PDF” link inside that panel.
+          <code>data-download-source</code> is copied onto both links, for analytics.
+        </p>
+        <script type="text/html" data-example>
+<custom-audio-player
+  id="player-full"
+  duration="40"
+  download
+  pdf="media/sample-transcript.pdf"
+  data-download-source="demo-full"
+>
+  <source src="media/sample.mp3" type="audio/mpeg">
+  <source src="media/sample.ogg" type="audio/ogg">
+
+  <transcript style="display: none;">
+    <p><strong>[0:00]</strong> A soft C major chord fades in, with a low bass note.</p>
+    <p><strong>[0:10]</strong> An arpeggio joins: C, A minor, F, G, repeated.</p>
+    <p><strong>[0:20]</strong> The arpeggio grows a little brighter each loop.</p>
+    <p><strong>[0:35]</strong> Everything fades out.</p>
+  </transcript>
+
+  Your browser does not support the audio element.
+</custom-audio-player>
+        </script>
+      </article>
+
+      <!-- ------------------------------------------------------------ -->
+      <article class="example" id="several">
+        <h3><a href="#several">Several players</a></h3>
+        <p>Only one player plays at a time: starting one pauses whichever other player on the page is playing. No code needed.</p>
+        <script type="text/html" data-example>
+<custom-audio-player id="player-one" duration="40">
+  <source src="media/sample.mp3" type="audio/mpeg">
+</custom-audio-player>
+
+<custom-audio-player id="player-two" duration="40">
+  <source src="media/sample.ogg" type="audio/ogg">
+  <source src="media/sample.mp3" type="audio/mpeg">
+</custom-audio-player>
+        </script>
+      </article>
+
+      <!-- ------------------------------------------------------------ -->
+      <article class="example" id="theming">
+        <h3><a href="#theming">Theming with CSS variables</a></h3>
+        <p>Set the variables on the element (or any ancestor, they inherit). The buttons change <code>data-theme</code> on the wrapper.</p>
+        <div class="theme-picker" role="group" aria-label="Theme">
+          <button type="button" class="button button-small" data-theme-set="light" aria-pressed="false">Light</button>
+          <button type="button" class="button button-small" data-theme-set="dark" aria-pressed="true">Dark</button>
+          <button type="button" class="button button-small" data-theme-set="warm" aria-pressed="false">Warm</button>
+        </div>
+        <style data-example>
+[data-theme="dark"] custom-audio-player {
+  --color-main: #E8EAED;
+  --color-accent: #8AB4F8;
+  --color-neutral: #202124;
+  --color-border: #3C4043;
+  --color-hover: #303134;
+  --color-time-current: #9AA0A6;
+  --color-time-delimiter: #5F6368;
+  --color-progress: #3C4043;
+  --color-audio-wrapper: #303134;
+  --color-audio: #5F6368;
+  --color-transcript: #BDC1C6;
+  --shadow-main: 0 12px 32px rgba(0, 0, 0, 0.4);
+}
+
+[data-theme="warm"] custom-audio-player {
+  --fs-main: 17px;
+  --color-main: #3B2F2A;
+  --color-accent: #C2571A;
+  --color-neutral: #FFF8F1;
+  --color-border: #EBD9C8;
+  --color-hover: #F7E6D5;
+  --color-progress: #F1E2D3;
+  --color-audio-wrapper: #F7EADD;
+  --color-pdf: #C2571A;
+  --color-pdf-hover: #9E4513;
+}
+        </style>
+        <script type="text/html" data-example>
+<div class="theme-stage" data-theme="dark">
+  <custom-audio-player id="player-theme" duration="40" download pdf="media/sample-transcript.pdf">
+    <source src="media/sample.mp3" type="audio/mpeg">
+    <transcript style="display: none;">
+      <p>The same player, recoloured with nothing but CSS variables.</p>
+    </transcript>
+  </custom-audio-player>
+</div>
+        </script>
+      </article>
+
+      <!-- ------------------------------------------------------------ -->
+      <article class="example" id="parts">
+        <h3><a href="#parts">Styling with <code>::part()</code></a></h3>
+        <p>For anything the variables don't cover, every element inside the shadow DOM has a <code>part</code> name you can target from your own CSS.</p>
+        <style data-example>
+custom-audio-player.compact::part(container-controls) {
+  padding: 0.5em 0.75em;
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+custom-audio-player.compact::part(play-pause) {
+  width: 2.5em;
+  border-radius: 50%;
+  background-color: var(--color-accent);
+}
+
+custom-audio-player.compact::part(icon-play),
+custom-audio-player.compact::part(icon-pause) {
+  width: 14px;
+  height: 14px;
+  background-color: #FFFFFF;
+}
+
+custom-audio-player.compact::part(time-delimiter) {
+  border-radius: 0;
+  width: 1px;
+  height: 1em;
+}
+        </style>
+        <script type="text/html" data-example>
+<custom-audio-player id="player-parts" class="compact" duration="40">
+  <source src="media/sample.mp3" type="audio/mpeg">
+</custom-audio-player>
+        </script>
+      </article>
+
+      <!-- ------------------------------------------------------------ -->
+      <article class="example" id="events">
+        <h3><a href="#events">Events</a></h3>
+        <p>
+          All events bubble and cross the shadow boundary, so one listener on <code>document</code> hears every player.
+          This is the code behind the event log above. Play a player and seek past 25/50/75&nbsp;%.
+        </p>
+        <script type="module" data-example>
+const log = document.querySelector('#event-log');
+const events = [
+  'statechange', 'audioplay', 'audioprogress',
+  'audiocomplete', 'transcripttoggle', 'audiodownload',
+];
+
+for (const name of events) {
+  document.addEventListener(name, (event) => {
+    const item = document.createElement('li');
+    item.textContent = `#${event.target.id} ${name} ${JSON.stringify(event.detail)}`;
+    log.prepend(item);
+  });
+}
+        </script>
+      </article>
+
+      <!-- ------------------------------------------------------------ -->
+      <article class="example" id="api">
+        <h3><a href="#api">JavaScript API</a></h3>
+        <p>
+          Properties and methods on the element. Note that <code>progress</code> reads as a <strong>percentage</strong>
+          but is set in <strong>seconds</strong> (<code>player.progress = 30</code> seeks to 0:30).
+        </p>
+        <script type="text/html" data-example>
+<custom-audio-player id="api-player" duration="40">
+  <source src="media/sample.mp3" type="audio/mpeg">
+  <transcript style="display: none;">
+    <p>Opened with <code>toggleTranscript()</code>.</p>
+  </transcript>
+</custom-audio-player>
+
+<div class="api-buttons" id="api-buttons">
+  <button type="button" data-action="play">play()</button>
+  <button type="button" data-action="pause">pause()</button>
+  <button type="button" data-action="toggle">togglePlaying()</button>
+  <button type="button" data-action="seek">progress = 30</button>
+  <button type="button" data-action="quiet">volume = 0.2</button>
+  <button type="button" data-action="loud">volume = 1</button>
+  <button type="button" data-action="mute">toggleMuted()</button>
+  <button type="button" data-action="transcript">toggleTranscript()</button>
+</div>
+<output id="api-output"></output>
+        </script>
+        <script type="module" data-example>
+const player = document.querySelector('#api-player');
+const output = document.querySelector('#api-output');
+
+const actions = {
+  play: () => player.play(),
+  pause: () => player.pause(),
+  toggle: () => player.togglePlaying(),
+  seek: () => { player.progress = 30; }, // seconds
+  quiet: () => { player.volume = 0.2; },
+  loud: () => { player.volume = 1; },
+  mute: () => player.toggleMuted(),
+  transcript: () => player.toggleTranscript(),
+};
+
+const show = () => {
+  output.textContent = [
+    `state: ${player.state}`,
+    `progress: ${player.progress.toFixed(1)} %`,
+    `volume: ${player.volume}`,
+    `muted: ${player.muted}`,
+    `opened: ${player.opened}`,
+  ].join(' · ');
+};
+
+document.querySelector('#api-buttons').addEventListener('click', (event) => {
+  const action = event.target.closest('[data-action]')?.dataset.action;
+  if (!action) return;
+  actions[action]();
+  show();
+});
+
+player.addEventListener('statechange', show);
+player.addEventListener('audioprogress', show);
+customElements.whenDefined('custom-audio-player').then(show);
+        </script>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>
+        <a href="https://github.com/avcat/custom-audio-player">Repository</a> ·
+        <a href="https://github.com/avcat/custom-audio-player#readme">README</a> ·
+        <a href="https://github.com/avcat/custom-audio-player/blob/main/CHANGELOG.md">Changelog</a> ·
+        MIT License
+      </p>
+      <p>
+        Also by the same author: <a href="https://avcat.github.io/slider-circular/">Slider Circular</a>, a dependency-free circular carousel
+        (<a href="https://github.com/avcat/slider-circular">repo</a>).
+      </p>
+      <p class="hint">The demo audio and PDF were generated for this page and are free to reuse.</p>
+    </div>
+  </footer>
+</body>
+</html>

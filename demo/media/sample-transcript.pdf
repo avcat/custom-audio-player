@@ -1,0 +1,51 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 627 >>
+stream
+BT
+/F2 20 Tf 1 0 0 1 72 780 Tm (Sample transcript) Tj
+/F1 11 Tf 1 0 0 1 72 748 Tm (custom-audio-player demo - generated sample PDF) Tj
+/F1 12 Tf 1 0 0 1 72 725 Tm () Tj
+/F1 12 Tf 1 0 0 1 72 701 Tm ([0:00] A soft C major chord fades in, with a low bass note.) Tj
+/F1 12 Tf 1 0 0 1 72 677 Tm ([0:10] An arpeggio joins: C - A minor - F - G, repeated.) Tj
+/F1 12 Tf 1 0 0 1 72 653 Tm ([0:20] The arpeggio grows a little brighter each loop.) Tj
+/F1 12 Tf 1 0 0 1 72 629 Tm ([0:35] Everything fades out.) Tj
+/F1 12 Tf 1 0 0 1 72 605 Tm () Tj
+/F1 10 Tf 1 0 0 1 72 581 Tm (This file exists only to demonstrate the pdf attribute.) Tj
+ET
+endstream
+endobj
+7 0 obj
+<< /Title (Sample transcript) /Producer (hand-written) >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000257 00000 n 
+0000000327 00000 n 
+0000000402 00000 n 
+0000001080 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R /Info 7 0 R >>
+startxref
+1153
+%%EOF
