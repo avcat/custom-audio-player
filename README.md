@@ -3,13 +3,14 @@
 A dependency-free `<custom-audio-player>` web component: play/pause, seek, volume, a transcript panel and download links. You add it with one `<script>`, write plain HTML, and theme it with CSS variables and `::part()`.
 
 [![Version](https://img.shields.io/github/v/tag/avcat/custom-audio-player?label=version&sort=semver)](https://github.com/avcat/custom-audio-player/tags)
+[![npm](https://img.shields.io/npm/v/custom-audio-player)](https://www.npmjs.com/package/custom-audio-player)
 [![License: MIT](https://img.shields.io/github/license/avcat/custom-audio-player)](LICENSE)
 [![Minified size](https://img.shields.io/github/size/avcat/custom-audio-player/dist/custom-audio-player.min.js?label=min)](dist/custom-audio-player.min.js)
 [![jsDelivr](https://data.jsdelivr.com/v1/package/gh/avcat/custom-audio-player/badge)](https://www.jsdelivr.com/package/gh/avcat/custom-audio-player)
 
 **[Live demo and examples →](https://avcat.github.io/custom-audio-player/)**
 
-[![Screenshot of the demo page](demo/screenshot.png)](https://avcat.github.io/custom-audio-player/)
+[![Screenshot of the demo page](https://raw.githubusercontent.com/avcat/custom-audio-player/main/demo/screenshot.png)](https://avcat.github.io/custom-audio-player/)
 
 ## Contents
 
@@ -90,7 +91,7 @@ With an [import map](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/s
 
 ### 4. npm and a bundler
 
-> These commands work **once the package is published to npm**. Until then, install from GitHub: `npm install github:avcat/custom-audio-player#v1.0.0`.
+Published on npm as [`custom-audio-player`](https://www.npmjs.com/package/custom-audio-player).
 
 ```bash
 npm install custom-audio-player
@@ -104,7 +105,7 @@ import 'custom-audio-player';
 import CustomAudioPlayer from 'custom-audio-player';
 ```
 
-npm-based CDNs (also once published):
+npm-based CDNs:
 
 ```html
 <!-- jsDelivr (npm) -->

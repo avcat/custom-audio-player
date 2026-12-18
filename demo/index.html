@@ -85,18 +85,17 @@
         </div>
 
         <div class="tab-panel" role="tabpanel" id="panel-npm" aria-labelledby="tab-npm" hidden>
-          <p>With a bundler (Vite, webpack, esbuild, Rollup…). <em>Once the package is published to npm.</em></p>
+          <p>With a bundler (Vite, webpack, esbuild, Rollup…). Published on npm as <a href="https://www.npmjs.com/package/custom-audio-player"><code>custom-audio-player</code></a>.</p>
           <pre class="code" data-copy><code>npm install custom-audio-player</code></pre>
           <pre class="code" data-copy><code>// Registers &lt;custom-audio-player&gt; as a side effect.
 import 'custom-audio-player';
 
 // Or keep a reference to the class (for instanceof checks, typing…).
 import CustomAudioPlayer from 'custom-audio-player';</code></pre>
-          <p>Until then, install straight from GitHub: <code>npm install github:avcat/custom-audio-player#v1.0.0</code>.</p>
         </div>
 
         <div class="tab-panel" role="tabpanel" id="panel-cdn-npm" aria-labelledby="tab-cdn-npm" hidden>
-          <p>npm-based CDNs. <em>These work once the package is published to npm.</em></p>
+          <p>npm-based CDNs, served from the npm package.</p>
           <pre class="code" data-copy><code>&lt;!-- jsDelivr (npm) --&gt;
 &lt;script src="https://cdn.jsdelivr.net/npm/custom-audio-player@1/dist/custom-audio-player.min.js" defer&gt;&lt;/script&gt;
 
